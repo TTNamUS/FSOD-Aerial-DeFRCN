@@ -1,0 +1,36 @@
+_BASE_: "../third_party/DeFRCN/configs/Base-RCNN.yaml"
+
+MODEL:
+  WEIGHTS: outputs/base/model_final.pth
+  BACKBONE:
+    NAME: "build_resnet_fpn_backbone"
+    FREEZE_AT: 2
+  RESNETS:
+    DEPTH: 50
+  ROI_HEADS:
+    NUM_CLASSES: 4
+    BATCH_SIZE_PER_IMAGE: 128
+    ENABLE_DECOUPLE: True
+    BACKWARD_SCALE: 0.75
+
+DATASETS:
+  TRAIN: ("visdrone_train_mini_kshot_K5",)
+  TEST: ("visdrone_val_mini",)
+
+INPUT:
+  MIN_SIZE_TRAIN: (640,)
+  MAX_SIZE_TRAIN: 1024
+  MIN_SIZE_TEST: 640
+  MAX_SIZE_TEST: 1024
+
+SOLVER:
+  IMS_PER_BATCH: 8
+  BASE_LR: 0.001
+  STEPS: (3000, 4500)
+  MAX_ITER: 5000
+  CHECKPOINT_PERIOD: 1000
+
+TEST:
+  EVAL_PERIOD: 500
+
+OUTPUT_DIR: outputs/kshot

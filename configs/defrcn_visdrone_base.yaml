@@ -1,0 +1,35 @@
+_BASE_: "../third_party/DeFRCN/configs/Base-RCNN.yaml"
+
+MODEL:
+  WEIGHTS: "detectron2://ImageNetPretrained/MSRA/R-50.pkl"
+  BACKBONE:
+    NAME: "build_resnet_fpn_backbone"
+    FREEZE_AT: 2
+  RESNETS:
+    DEPTH: 50
+  ROI_HEADS:
+    NUM_CLASSES: 4
+    BATCH_SIZE_PER_IMAGE: 128
+    ENABLE_DECOUPLE: False
+
+DATASETS:
+  TRAIN: ("visdrone_train_mini",)
+  TEST: ("visdrone_val_mini",)
+
+INPUT:
+  MIN_SIZE_TRAIN: (640,)
+  MAX_SIZE_TRAIN: 1024
+  MIN_SIZE_TEST: 640
+  MAX_SIZE_TEST: 1024
+
+SOLVER:
+  IMS_PER_BATCH: 8
+  BASE_LR: 0.0025
+  STEPS: (3000, 4500)
+  MAX_ITER: 5000
+  CHECKPOINT_PERIOD: 1000
+
+TEST:
+  EVAL_PERIOD: 500
+
+OUTPUT_DIR: outputs/base
